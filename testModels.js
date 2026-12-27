@@ -10,9 +10,9 @@ async function run(){
 
     // create a user
     const user=new User({
-      username:"Shubham",
-      email:"abc@gmail.com",
-      password:"123@@@SHUBham"
+      username:"Anaya",
+      email:"anaya@gmail.com",
+      password:"123@@@Anaya"
     });
 
     //save the user
@@ -41,7 +41,7 @@ async function run(){
     console.log("Saved Task:", savedTask);
 
     // Fetch task
-    const fetchedTask = await Task.findById(savedTask._id);
+    const fetchedTask = await Task.findById(savedTask._id).populate("user");
     console.log("Fetched Task:", fetchedTask);
 
   }catch(error){

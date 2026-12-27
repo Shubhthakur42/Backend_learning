@@ -1,3 +1,4 @@
+const bcrypt=require("bcrypt");
 const mongoose=require("mongoose");
 
 const userSchema=new mongoose.Schema({
@@ -18,5 +19,13 @@ const userSchema=new mongoose.Schema({
     required:true
   }
 },{timestamps:true});
+
+userSchema.pre('save',async function(){
+  if(!this.isModified("password")) return;
+
+  const hashedpassword=await bcrypt.hash(this.password,12);
+
+  this.password=hashedpassword;
+})
 
 module.exports=mongoose.model('user',userSchema);
