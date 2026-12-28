@@ -18,8 +18,10 @@ async function run(){
     //save the user
     const saveduser=await user.save();
     console.log("Saved data is: ",saveduser._id);
+
     const foundAll=await User.find();
     console.log("This is all users:",foundAll);
+    
     //fetch that user is using user.findOne();
     const foundUser= await User.findOne({email:"abc@gmail.com"});
     console.log("Fetched User is: ",foundUser);
